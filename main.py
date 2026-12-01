@@ -1,3 +1,5 @@
+"""Interface Tkinter e coordenação de entrada, exportação e reprodução."""
+
 import os
 import tkinter as tk
 from tkinter import filedialog, messagebox
@@ -17,6 +19,8 @@ class ErroDeArquivo(Exception):
 
 
 class GerenciadorDeArquivos:
+    """Mantém a responsabilidade de acesso a texto fora dos componentes de UI."""
+
     @staticmethod
     def ler_texto(caminho_arquivo: str) -> str:
         try:
@@ -35,6 +39,8 @@ class GerenciadorDeArquivos:
 
 
 class InterfaceGeradorMusical:
+    """Apresenta a aplicação e coordena serviços recebidos por injeção."""
+
     def __init__(self, root, interpretador=None, exportador=None, audio=None):
         self.root = root
         self.root.title("Gerador de Música")
@@ -48,6 +54,7 @@ class InterfaceGeradorMusical:
         self._construir_interface()
 
     def _construir_interface(self):
+        """Decompõe a montagem da UI em áreas para manter cada etapa coesa."""
         self._construir_barra_de_acoes()
         self._construir_configuracao_global()
         self._construir_area_de_texto()

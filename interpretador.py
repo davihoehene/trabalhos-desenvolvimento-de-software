@@ -1,3 +1,5 @@
+"""Orquestra a leitura do texto e delega cada caractere às regras configuradas."""
+
 import re
 from typing import List, Optional, Tuple
 
@@ -8,7 +10,10 @@ PADRAO_ATRASO_INICIAL = re.compile(r'^\s*\[(\d+)\]')
 
 
 class InterpretadorDeTexto:
+    """Coordena parsing sem acoplar o fluxo a implementações específicas de regras."""
+
     def __init__(self, regras: Optional[List[Regra]] = None):
+        # A injeção permite estender ou substituir regras sem alterar esta classe.
         self._regras = regras if regras is not None else criar_regras_padrao()
         self._regra_padrao = RegraRepetirOuPausar()
 
@@ -32,6 +37,7 @@ class InterpretadorDeTexto:
         return int(correspondencia.group(1)), linha[correspondencia.end():]
 
     def _processar_linha(self, linha: str, voz: Voz, musica: Musica):
+        """Mantém o estado de cada linha isolado das demais vozes."""
         contexto = ContextoDeLinha(voz, musica)
         posicao = 0
         while posicao < len(linha):

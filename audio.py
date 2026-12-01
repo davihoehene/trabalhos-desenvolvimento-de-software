@@ -1,3 +1,5 @@
+"""Adaptadores para exportação MIDI e controle de reprodução de áudio."""
+
 from midiutil import MIDIFile
 import pygame
 
@@ -7,6 +9,8 @@ TEMPO_INICIAL_BEATS = 0
 
 
 class ExportadorMIDI:
+    """Traduz o modelo de domínio para MIDI, isolando a biblioteca externa."""
+
     def gerar_arquivo(self, musica: Musica, caminho_arquivo: str):
         if not musica.vozes:
             return
@@ -48,6 +52,8 @@ class ExportadorMIDI:
 
 
 class ControladorDeAudio:
+    """Concentra as operações do mixer para separar áudio da interface gráfica."""
+
     def __init__(self):
         pygame.mixer.init()
 

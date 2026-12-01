@@ -1,3 +1,5 @@
+"""Entidades e valores do domínio musical, sem dependência de interface ou áudio."""
+
 from dataclasses import dataclass
 from typing import List, Optional
 
@@ -22,6 +24,8 @@ INSTRUMENTO_STEEL_DRUMS = 114
 
 @dataclass(frozen=True)
 class ConfiguracaoVoz:
+    """Valores iniciais imutáveis para manter a configuração-base de cada voz."""
+
     oitava: int
     volume: int
     instrumento: int
@@ -38,6 +42,8 @@ MAXIMO_DE_VOZES = len(CONFIGURACOES_PADRAO_DAS_VOZES)
 
 @dataclass(frozen=True)
 class EventoMusical:
+    """Evento de valor imutável; `nota_midi=None` representa uma pausa."""
+
     nota_midi: Optional[int]
     duracao_beats: float
     volume: int
@@ -49,6 +55,8 @@ class EventoMusical:
 
 
 class Voz:
+    """Agrupa os eventos e a configuração de uma única linha musical."""
+
     def __init__(self, id_voz: int, configuracao: ConfiguracaoVoz,
                  atraso_inicial_beats: int = 0):
         self.id_voz = id_voz
@@ -57,10 +65,13 @@ class Voz:
         self.eventos: List[EventoMusical] = []
 
     def adicionar_evento(self, evento: EventoMusical):
+        """Centraliza a inclusão de eventos na voz."""
         self.eventos.append(evento)
 
 
 class Musica:
+    """Raiz do modelo: mantém as vozes e controla o andamento global."""
+
     def __init__(self, bpm_global: int = BPM_PADRAO):
         self.bpm_global = bpm_global
         self.vozes: List[Voz] = []

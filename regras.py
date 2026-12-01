@@ -1,3 +1,5 @@
+"""Regras extensíveis para converter caracteres em alterações e eventos musicais."""
+
 from abc import ABC, abstractmethod
 from typing import List, NamedTuple, Optional
 
@@ -34,7 +36,7 @@ SEM_NOTA = ResultadoRegra()
 
 
 class ContextoDeLinha:
-    """Estado de leitura de uma voz: oitava, volume e instrumento correntes."""
+    """Encapsula o estado mutável de leitura de uma voz e o acesso à música."""
 
     def __init__(self, voz: Voz, musica: Musica):
         self._voz = voz
@@ -86,6 +88,8 @@ class ContextoDeLinha:
 
 
 class Regra(ABC):
+    """Contrato polimórfico que permite adicionar regras sem mudar o interpretador."""
+
     simbolos = ""
 
     def reconhece(self, caractere: str) -> bool:
@@ -97,6 +101,8 @@ class Regra(ABC):
 
 
 class RegraNota(Regra):
+    """Interpreta notas e seus modificadores locais de acidente e duração."""
+
     simbolos = "".join(NOTAS_BASE)
 
     def aplicar(self, contexto, linha, posicao):
@@ -208,6 +214,7 @@ class RegraRepetirOuPausar(Regra):
 
 
 def criar_regras_padrao() -> List[Regra]:
+    """Monta o conjunto padrão, mantendo a seleção de regras fora do interpretador."""
     return [
         RegraNota(),
         RegraAumentarBpm(),
